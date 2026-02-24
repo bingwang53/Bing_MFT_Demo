@@ -1,0 +1,38 @@
+# Copy this to config.ps1 and update values
+
+$Config = @{
+    # --- Input EDI files ---
+    GoodPoFile = 'C:\Users\BingWang\Bing_B2B_demo\po_good.edi'
+    BadPoFile  = 'C:\Users\BingWang\Bing_B2B_demo\po_bad.edi'
+
+    # --- Upload mode ---
+    UseWinSCP          = $true
+    WinScpPath         = 'C:\Program Files (x86)\WinSCP\WinSCP.com'
+    SftpHost           = 'sftp.partner.example'
+    SftpPort           = 22
+    SftpUser           = 'demo_user'
+    SftpPassword       = 'demo_password'
+    SftpHostKey        = '' # optional: e.g. 'ssh-ed25519 255 xx:xx:...'
+    SftpRemoteInDir    = '/inbound'
+
+    # Optional alternative to SFTP upload
+    UseLocalDropFolder = $false
+    LocalDropFolder    = 'C:\MFT\inbound'
+
+    # --- APIC verify ---
+    OrdersApiUrl       = 'https://your-apic-gateway/base-path/orders'
+    ApiClientId        = 'your-client-id'
+    ApiClientSecret    = 'your-client-secret' # leave blank if not required
+    VerifyCustomerName = 'Demo Store'
+
+    # --- MySQL verify ---
+    MySqlEnabled       = $true
+    MySqlExePath       = 'C:\xampp\mysql\bin\mysql.exe'
+    MySqlUser          = 'root'
+    MySqlPassword      = ''
+    MySqlDatabase      = 'product_order_db'
+
+    # --- Timing ---
+    PollSeconds        = 8
+    MaxPollAttempts    = 12
+}
